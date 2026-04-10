@@ -1,0 +1,39 @@
+ $(".btn-a").click(function() {
+    $('.content-category').toggleClass('transform-active');
+    if(!$('.content-category').hasClass('transform-active')){
+        $('html, body').animate({
+            scrollTop: $('#content-block').offset().top - 85
+        }, 'slow');
+    }
+});
+
+
+
+if($('#time_sale_all_product').length > 0) {
+    var time_new = $('#time_sale_all_product').attr('nh-time-end');
+    var countDownDateTimeSale = new Date(time_new).getTime();
+    
+    // cập nhập thời gian sau mỗi 1 giây
+    var x = setInterval(function() {
+    // 	Lấy thời gian hiện tại
+    	var now = new Date().getTime();
+    
+    // 	Lấy số thời gian chênh lệch
+    	var distance = countDownDateTimeSale - now;
+    
+    // 	Tính toán số ngày, giờ, phút, giây từ thời gian chênh lệch
+    	var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    	var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    	var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    	var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+    
+    // 	HIển thị chuỗi thời gian trong thẻ p
+    	document.getElementById("time_sale_all_product").innerHTML = "<p class=\"days\">" + days + " <span class=\"ml-1\">Ngày<\/span> <\/p> <p class=\"hour\">" + hours + "<\/p> <p class=\"minutes\">" + minutes + "<\/p> <p class=\"seconds\">" + seconds + "<\/p>";
+    	
+    // 	Nếu thời gian kết thúc, hiển thị chuỗi thông báo
+    	if (distance < 0) {
+    	  clearInterval(x);
+    	  document.getElementById("time_sale_all_product").innerHTML = "Thời gian khuyến mãi đã kết thúc";
+    	}
+    }, 1000);
+}
